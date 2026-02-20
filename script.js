@@ -47,10 +47,10 @@ async function loadData() {
     const users = await response.json();
 
     const cleaned = users.map(user => ({
-        name: user.name,
-        nameLength: user.name.length
+        name: user.name.split(' ')[0],
+        latitude: parseFloat(user.address.geo.lat)
     }))
-    .filter(item => item.name != null);
+    .filter(item => !isNaN(item.latitude));
 
     return cleaned;
 }
@@ -62,17 +62,20 @@ async function run() {
         const data = await loadData();
         statusEl.textContent = 'Loaded ' + data.length + ' users';
 
-        const barChartData = data.map(d => ({
-            index: d.name.split(' ')[0],
-            value: d.nameLength
-        }));
+        // Bar chart: User latitude (geographic position)
+        const barChartData = data
+            .sort((a, b) => b.latitude - a.latitude)
+            .map(d => ({
+                index: d.name,
+                value: d.latitude
+            }));
 
         tfvis.render.barchart(
-            { name: 'User Name Lengths' },
+            { name: 'User Locations by Latitude' },
             barChartData,
             {
                 xLabel: 'User',
-                yLabel: 'Name Length',
+                yLabel: 'Latitude',
                 height: 300,
                 width: 500
             }
