@@ -1,15 +1,29 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>User Data Visualization</title>
+    <title>JS Assignment</title>
     <!-- Import TensorFlow.js -->
     <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@2.0.0/dist/tf.min.js"></script>
     <!-- Import tfjs-vis -->
     <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-vis@1.0.2/dist/tfjs-vis.umd.min.js"></script>
 </head>
 <body>
-    <h1>User Data Visualization</h1>
+    <h1>JS Assignment</h1>
+
+    <h2>1. Number Multiplier</h2>
+    <p>A function that accepts variable number of arguments, multiplies through and returns the result.</p>
+    <label for="numbers">Enter numbers separated by commas:</label>
+    <br>
+    <input type="text" id="numbers" placeholder="e.g. 2, 3, 4">
+    <button id="multiply-btn">Multiply</button>
+    <p id="result"></p>
+
+    <hr>
+
+    <h2>2. API Data Visualization</h2>
+    <p>Fetches data from JSONPlaceholder API and plots a bar chart using TensorFlow.js Visor.</p>
     <p id="status">Loading...</p>
+
     <script src="script.js"></script>
 </body>
 </html>
